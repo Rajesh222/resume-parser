@@ -80,8 +80,8 @@ cp .env.example .env
 Edit `.env` and set at minimum:
 
 ```env
-LLM_PROVIDER=openai              # or anthropic / ollama
-OPENAI_API_KEY=sk-your-key-here  # required if LLM_PROVIDER=openai
+LLM_PROVIDER=groq              #
+GROQ_API_KEY=sk-your-key-here  # required if LLM_PROVIDER=groq
 ```
 
 ### 5. Start the FastAPI backend
@@ -150,13 +150,12 @@ Health-check endpoint.
 
 ## 🔌 LLM Provider Configuration
 
-| Provider  | Env vars required                           | Notes                     |
-|-----------|---------------------------------------------|---------------------------|
-| OpenAI    | `LLM_PROVIDER=openai`, `OPENAI_API_KEY`    | GPT-3.5-turbo by default  |
-| Anthropic | `LLM_PROVIDER=anthropic`, `ANTHROPIC_API_KEY` | Claude 3 Haiku by default |
-| Ollama    | `LLM_PROVIDER=ollama`                      | Requires local Ollama server running |
+| Provider  | Env vars required                          
+|-----------|---------------------------------------------
+| groq    | `LLM_PROVIDER=groq`, `GROQ_API_KEY`    |  
 
-Change the model by setting `OPENAI_MODEL`, `ANTHROPIC_MODEL`, or `OLLAMA_MODEL` in `.env`.
+
+Change the model by setting `GROQ_MODEL` in `.env`.
 
 ---
 
@@ -173,18 +172,6 @@ curl http://127.0.0.1:8000/api/resume/<document_id>
 # Health check
 curl http://127.0.0.1:8000/health
 ```
-
----
-
-## 🏛️ Design Decisions
-
-- **In-memory storage** — Parsed results are stored in a Python dictionary for simplicity. In production, swap for a database (PostgreSQL, MongoDB, etc.).
-- **Pydantic validation** — All API inputs/outputs are validated through Pydantic v2 models.
-- **Separation of concerns** — Routes (`main.py`), data models (`models.py`), business logic (`services/`), and configuration (`config.py`) are clearly separated.
-- **Structured logging** — Loguru provides colour-coded console output for development and JSON-structured file logs for production.
-- **Multi-provider LLM** — The architecture supports swapping between OpenAI, Anthropic, and Ollama with a single environment variable change.
-
----
 
 ## 📋 Extracted Fields
 
